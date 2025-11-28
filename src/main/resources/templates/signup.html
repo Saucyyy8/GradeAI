@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - AI Paper Grader</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        function toggleStudentFields() {
+            const role = document.getElementById('role').value;
+            const studentFields = document.getElementById('studentFields');
+            if (role === 'STUDENT') {
+                studentFields.style.display = 'block';
+                document.getElementById('section').required = true;
+                document.getElementById('studentYear').required = true;
+            } else {
+                studentFields.style.display = 'none';
+                document.getElementById('section').required = false;
+                document.getElementById('studentYear').required = false;
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>Sign Up</h1>
+                <div th:if="${error}" class="alert alert-danger" style="color: red; margin-bottom: 1rem; text-align: center;">
+                    <p th:text="${error}"></p>
+                </div>
+                <p>Join the AI Paper Grader System</p>
+            </div>
+
+            <form th:action="@{/signup}" th:object="${user}" method="post" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" th:field="*{username}" required autofocus
+                        placeholder="Choose a username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" th:field="*{password}" required
+                        placeholder="Choose a password">
+                </div>
+
+                <div class="form-group">
+                    <label for="role">I am a...</label>
+                    <select id="role" th:field="*{role}" onchange="toggleStudentFields()" required>
+                        <option value="TEACHER">Teacher</option>
+                        <option value="STUDENT">Student</option>
+                    </select>
+                </div>
+
+                <div id="studentFields" style="display: none;">
+                    <div class="form-group">
+                        <label for="section">Section</label>
+                        <input type="text" id="section" th:field="*{section}" placeholder="e.g., A">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentYear">Year</label>
+                        <input type="number" id="studentYear" th:field="*{studentYear}" placeholder="e.g., 2">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+
+            <div class="login-footer">
+                <p>Already have an account? <a th:href="@{/login}">Log in</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

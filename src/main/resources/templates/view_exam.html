@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Exam - AI Paper Grader</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1 th:text="${exam.name}">Exam Name</h1>
+            <div class="user-info">
+                <a th:href="@{/student/dashboard}" class="btn-secondary">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <form th:action="@{'/student/exams/' + ${exam.id} + '/submit'}" method="post" enctype="multipart/form-data">
+                <div th:each="question, iterStat : ${exam.questions}" class="question-card"
+                    style="background: white; padding: 2rem; margin-bottom: 2rem; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                    <h3 th:text="${'Question ' + iterStat.count}">Question 1</h3>
+
+                    <div th:if="${question.questionType.name() == 'TEXT'}" class="question-content">
+                        <p th:text="${question.textContent}" style="font-size: 1.1rem; margin-bottom: 1rem;">Question
+                            Text</p>
+                    </div>
+
+                    <div th:if="${question.questionType.name() == 'IMAGE'}" class="question-content">
+                        <img th:src="@{'/uploads/' + ${question.imagePath}}" alt="Question Image"
+                            style="max-width: 100%; border-radius: 0.5rem; margin-bottom: 1rem;">
+                    </div>
+
+                    <div class="student-answer-section"
+                        style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Your Answer</label>
+
+                        <div class="answer-type-toggle" style="margin-bottom: 1rem;">
+                            <label><input type="radio" th:name="${'answerType_' + question.id}" value="TEXT" checked
+                                    onclick="this.closest('.student-answer-section').querySelector('.text-answer').style.display='block'; this.closest('.student-answer-section').querySelector('.image-answer').style.display='none';">
+                                Text</label>
+                            <label style="margin-left: 1rem;"><input type="radio"
+                                    th:name="${'answerType_' + question.id}" value="IMAGE"
+                                    onclick="this.closest('.student-answer-section').querySelector('.text-answer').style.display='none'; this.closest('.student-answer-section').querySelector('.image-answer').style.display='block';">
+                                Image</label>
+                        </div>
+
+                        <div class="text-answer">
+                            <textarea th:name="${'textAnswer_' + question.id}" rows="4"
+                                style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem;"
+                                placeholder="Type your answer here..."></textarea>
+                        </div>
+
+                        <div class="image-answer" style="display: none;">
+                            <input type="file" th:name="${'imageAnswer_' + question.id}" accept="image/*">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions" style="margin-top: 2rem; text-align: center;">
+                    <button type="submit" class="btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">Submit
+                        Exam</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>

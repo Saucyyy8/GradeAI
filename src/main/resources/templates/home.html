@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Paper Grader</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>AI Paper Grader</h1>
+            <div class="user-info">
+                <span sec:authentication="name">User</span>
+                <span sec:authentication="principal.authorities">Roles</span>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn-secondary">Logout</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <h2>Dashboard</h2>
+            <p>Welcome to the AI Paper Grader System.</p>
+            <!-- Content will go here -->
+        </main>
+    </div>
+</body>
+
+</html>

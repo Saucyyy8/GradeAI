@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Question - AI Paper Grader</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        function toggleQuestionType() {
+            const type = document.getElementById('questionType').value;
+            const textInput = document.getElementById('textContentGroup');
+            const imageInput = document.getElementById('imageFileGroup');
+
+            if (type === 'TEXT') {
+                textInput.style.display = 'block';
+                imageInput.style.display = 'none';
+                document.getElementById('textContent').required = true;
+                document.getElementById('imageFile').required = false;
+            } else {
+                textInput.style.display = 'none';
+                imageInput.style.display = 'block';
+                document.getElementById('textContent').required = false;
+                document.getElementById('imageFile').required = true;
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="login-container" style="max-width: 600px;">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>Add Question</h1>
+                <p th:text="${'For Exam: ' + exam.name}">Exam Name</p>
+            </div>
+
+            <form th:action="@{'/teacher/exams/' + ${exam.id} + '/add-question'}" method="post"
+                enctype="multipart/form-data" class="login-form">
+                <div class="form-group">
+                    <label for="questionType">Question Type</label>
+                    <select id="questionType" name="questionType" onchange="toggleQuestionType()" required>
+                        <option value="TEXT">Text</option>
+                        <option value="IMAGE">Image</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="textContentGroup">
+                    <label for="textContent">Question Text</label>
+                    <textarea id="textContent" name="textContent" rows="4"
+                        style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem;"
+                        required></textarea>
+                </div>
+
+                <div class="form-group" id="imageFileGroup" style="display: none;">
+                    <label for="imageFile">Question Image</label>
+                    <input type="file" id="imageFile" name="imageFile" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="modelAnswer">Model Answer (Ideal Answer)</label>
+                    <textarea id="modelAnswer" name="modelAnswer" rows="4"
+                        style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem;"
+                        required placeholder="Enter the ideal answer here..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Add Question</button>
+                    <a th:href="@{/teacher/dashboard}" class="btn-secondary"
+                        style="text-align: center; display: block; margin-top: 1rem; text-decoration: none;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

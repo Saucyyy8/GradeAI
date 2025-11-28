@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submissions - AI Paper Grader</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1 th:text="${'Submissions for ' + exam.name}">Exam Name</h1>
+            <div class="user-info">
+                <a th:href="@{/teacher/dashboard}" class="btn-secondary">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="exam-list">
+                <div th:if="${submissions.empty}" class="empty-state">
+                    <p>No submissions yet.</p>
+                </div>
+
+                <div th:each="submission : ${submissions}" class="exam-card">
+                    <h3 th:text="${submission.student.username}">Student Name</h3>
+                    <p th:text="${'Submitted: ' + #temporals.format(submission.submittedAt, 'dd-MM-yyyy HH:mm')}">Date
+                    </p>
+                    <div class="exam-actions">
+                        <a th:href="@{'/teacher/submissions/' + ${submission.id}}" class="btn-primary">View Answers</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

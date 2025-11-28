@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Submission - AI Paper Grader</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Submission Details</h1>
+            <div class="user-info">
+                <span th:text="${'Student: ' + submission.student.username}">Student</span>
+                <a th:href="@{'/teacher/exams/' + ${submission.exam.id} + '/submissions'}" class="btn-secondary"
+                    style="margin-left: 1rem;">Back to List</a>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div th:each="answer : ${submission.answers}" class="question-card"
+                style="background: white; padding: 2rem; margin-bottom: 2rem; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <h3 th:text="${'Question: ' + answer.question.textContent}">Question</h3>
+                <div th:if="${answer.question.questionType.name() == 'IMAGE'}">
+                    <img th:src="@{'/uploads/' + ${answer.question.imagePath}}" alt="Question Image"
+                        style="max-width: 100%; border-radius: 0.5rem; margin-bottom: 1rem; max-height: 200px;">
+                </div>
+
+                <div class="student-answer-section"
+                    style="margin-top: 1rem; padding: 1rem; border: 1px solid var(--border-color); border-radius: 0.5rem;">
+                    <h4 style="margin-top: 0;">Student Answer:</h4>
+                    <div class="answer-content">
+                        <p th:if="${answer.answerType.name() == 'TEXT'}" th:text="${answer.textContent}"></p>
+                        <div th:if="${answer.answerType.name() == 'IMAGE'}">
+                            <img th:src="@{'/uploads/' + ${answer.imagePath}}" alt="Student Answer Image"
+                                style="max-width: 100%; height: auto;">
+                            <p th:if="${answer.textContent != null}"
+                                th:text="'Extracted Text: ' + ${answer.textContent}"></p>
+                        </div>
+                        <div class="score-display" style="margin-top: 10px; font-weight: bold; color: #4f46e5;">
+                            Score: <span
+                                th:text="${answer.score != null ? #numbers.formatDecimal(answer.score, 1, 1) : 'Not Graded'}">0.0</span>
+                            / 10
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-answer-section"
+                    style="margin-top: 1rem; padding: 1rem; background-color: #f9fafb; border-radius: 0.5rem;">
+                    <h4 style="margin-top: 0;">Model Answer:</h4>
+                    <p th:text="${answer.question.modelAnswer}">Model Answer Text</p>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

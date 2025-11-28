@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - AI Paper Grader</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>AI Paper Grader - Student</h1>
+            <div class="user-info">
+                <span sec:authentication="name">User</span>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn-secondary">Logout</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="dashboard-actions">
+                <h2>Available Exams</h2>
+            </div>
+
+            <div class="exam-list">
+                <div th:if="${exams.empty}" class="empty-state">
+                    <p>No exams available for your section/year.</p>
+                </div>
+
+                <div th:each="exam : ${exams}" class="exam-card">
+                    <h3 th:text="${exam.name}">Exam Name</h3>
+                    <p th:text="${exam.questions.size() + ' Questions'}">0 Questions</p>
+                    <div class="exam-actions">
+                        <div th:if="${examScores.containsKey(exam.id)}">
+                            <span class="score-badge"
+                                th:text="'Score: ' + ${#numbers.formatDecimal(examScores.get(exam.id), 1, 1)}">Score:
+                                0.0</span>
+                        </div>
+                        <div th:unless="${examScores.containsKey(exam.id)}">
+                            <a th:href="@{'/student/exams/' + ${exam.id}}" class="btn-primary">Take Exam</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

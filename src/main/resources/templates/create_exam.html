@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Exam - AI Paper Grader</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>Create New Exam</h1>
+            </div>
+
+            <form th:action="@{/teacher/exams/create}" method="post" class="login-form">
+                <div class="form-group">
+                    <label for="name">Exam Name</label>
+                    <input type="text" id="name" name="name" required autofocus placeholder="e.g., Math 101 Midterm">
+                </div>
+
+                <div class="form-group">
+                    <label for="targetSection">Target Section (Optional)</label>
+                    <input type="text" id="targetSection" name="targetSection"
+                        placeholder="e.g., A (Leave empty for all sections)">
+                    <small style="color: #6b7280; font-size: 0.875rem;">Assign this exam to a specific section.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="targetYear">Target Year (Optional)</label>
+                    <input type="number" id="targetYear" name="targetYear"
+                        placeholder="e.g., 2 (Leave empty for all years)">
+                    <small style="color: #6b7280; font-size: 0.875rem;">Assign this exam to a specific year.</small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Create Exam</button>
+                    <a th:href="@{/teacher/dashboard}" class="btn-secondary"
+                        style="text-align: center; display: block; margin-top: 1rem; text-decoration: none;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
