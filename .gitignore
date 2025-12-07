@@ -41,3 +41,6 @@ uploads/
 ### Google Cloud Key ###
 src/main/resources/solar-melody-476512-a5-3af246378dc6.json
 
+
+### OS Junk
+.DS_Store

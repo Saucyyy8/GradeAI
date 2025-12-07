@@ -18,6 +18,7 @@ public class DataLoader {
                 teacher.setUsername("teacher");
                 teacher.setPassword(passwordEncoder.encode("password"));
                 teacher.setRole("ROLE_TEACHER");
+                teacher.setEmail("teacher@example.com");
                 userRepository.save(teacher);
                 System.out.println("Default teacher user created: username=teacher, password=password");
             }

@@ -31,6 +31,27 @@ An AI-powered application designed to streamline the grading process for student
 - **Student Portal**: Secure environment for students to take exams and view results.
 - **Analytics**: Performance insights and grading statistics.
 
+## Gallery
+
+### General
+| Landing Page | Login |
+| :---: | :---: |
+| ![Landing Page](screenshots/home.jpeg) | ![Login Screen](screenshots/login.jpeg) |
+
+### Teacher Portal
+| Dashboard | Create Exam |
+| :---: | :---: |
+| ![Teacher Dashboard](screenshots/teacher_dashboard.jpeg) | ![Create Exam](screenshots/create_exam.jpeg) |
+
+| Exam Editor | AI Grading Analysis |
+| :---: | :---: |
+| ![Questions](screenshots/exam_questions.jpeg) | ![Grading Result](screenshots/grading_result.jpeg) |
+
+### Student Portal
+| Student Dashboard |
+| :---: |
+| ![Student Dashboard](screenshots/student_dashboard.jpeg) |
+
 ## Setup & Installation
 
 ### Prerequisites
